@@ -1,0 +1,217 @@
+Lab Instructions
+🔹 Step 1: Select an Organization and Analyze Its Social Media Strategy (2 points)
+Choose an organization that actively uses social media.
+
+Examples include:
+
+Nike
+
+Patagonia
+
+Utah Jazz
+
+University department
+
+Local business
+
+Nonprofit organization
+
+Research the organization and identify:
+
+Its mission or purpose
+
+Target audience(s)
+
+Primary social media platforms
+
+Brand voice (professional, humorous, inspirational, etc.)
+
+Typical content shared
+
+Business objectives supported by social media (marketing, recruiting, customer service, fundraising, community engagement, etc.)
+
+Then identify one challenge that AI could improve.
+
+Examples:
+
+Creating content consistently
+
+Maintaining a consistent brand voice
+
+Adapting posts for multiple social media platforms
+
+Personalizing content for different audiences
+
+🔹 Step 2: Design the AI Social Media Information System (2 points)
+Before building the Project, create a diagram that shows how information flows through the system. Your diagram should identify:
+
+Inputs: What information does the assistant need? (e.g., company news, brand guidelines, social media policy)
+
+Processing: How does the assistant transform organizational knowledge into social media content?
+
+Outputs: What content does the assistant generate? (e.g., posts, hashtags, image suggestions)
+
+Feedback: How will engagement metrics or user feedback improve future outputs?
+
+Controls: What human approvals or governance mechanisms ensure quality, accuracy, and compliance?
+
+Include a simple workflow or systems diagram and briefly explain how your design improves the organization's current social media process.
+
+(Tip: You can use free tools like Lucidchart, Draw.io, or Google Slides SmartArt to build this)
+
+Example:
+
+ChatGPT Image Jul 18, 2026, 02_28_26 PM-1.png
+
+🔹 Step 3: Build Your AI Social Media Assistant in a ChatGPT Project (2 points)
+Create a ChatGPT Project for your AI Social Media Assistant. Give the Project a clear name, add reusable instructions, and add organization-specific knowledge that will help the assistant generate accurate, consistent, and useful social media content.
+
+Configure the Project instructions so your assistant understands:
+
+Organization description
+
+Mission statement
+
+Brand guidelines
+
+Social media policy
+
+Marketing objectives
+
+Preferred writing style
+
+Target audience(s)
+
+(Note for ChatGPT Edu users: The Project Instructions field is usually found by clicking the "..." more options menu in the top right of your workspace and selecting "Project settings". If your workspace does not show this option, you can create a text document named "INSTRUCTIONS" containing your prompt, upload it to your project folder, and explicitly tell the AI to read it before beginning.)
+
+Building the Project Knowledge Base
+A ChatGPT Project is most effective when it has access to organization-specific knowledge. Rather than relying only on the AI model's general knowledge, your assistant should use a knowledge base—a collection of documents and information that represents the organization's expertise, policies, and brand. The knowledge base serves as the AI assistant's organizational memory, helping it generate content that is accurate, consistent, and aligned with business goals.
+
+Include one to three relevant knowledge sources. Examples include:
+
+Mission statement
+
+Brand guidelines
+
+Social media policy
+
+Marketing strategy
+
+Product or service information
+
+Frequently Asked Questions (FAQ)
+
+Recent news or press releases
+
+Previous social media posts
+
+If official documents are unavailable, create a brief one-page organizational brief that captures the organization's key information. Use only public information, and do not upload confidential, personal, proprietary, or copyrighted materials that you do not have permission to use.
+
+In your submission, briefly describe the knowledge sources you used and explain how they helped your assistant generate more effective and organization-specific social media posts.
+
+Information Systems Connection: This knowledge base functions as a Knowledge Management System (KMS) by organizing and providing organizational knowledge that enables the AI assistant to produce more accurate, consistent, and valuable business content.
+
+Required User Inputs
+Design your Project instructions so that the assistant asks for structured information before generating a social media post. Rather than relying on open-ended prompts, the assistant should request the information needed to produce consistent, organization-specific content.
+
+At a minimum, your assistant should ask for:
+
+Social media platform (e.g., Instagram, LinkedIn, Facebook, X)
+
+Target audience (e.g., customers, students, alumni, professionals)
+
+Marketing objective (e.g., promotion, recruitment, awareness, engagement)
+
+Tone (e.g., professional, friendly, inspirational, humorous)
+
+Call to action (optional)
+
+Creativity level (low, medium, or high)
+
+Your assistant should use these inputs together with the organization's knowledge base to generate an appropriate social media post.
+
+Additionally, require your assistant to provide a Structured Output. Configure your instructions so that it outputs the final post in a clean, consistent format—such as a data table with columns for "Platform", "Post Copy", and "Image Suggestion"—rather than standard paragraph text.
+
+Your assistant should be capable of:
+
+Generating social media posts
+
+Following the organization's brand voice
+
+Recommending hashtags
+
+Suggesting images
+
+Adjusting writing style based on audience
+
+Supporting multiple social media platforms
+
+Document:
+
+Screenshots of your ChatGPT Project, including the Project instructions
+
+Knowledge files or organizational brief added to the Project (if applicable)
+
+The key reusable instructions provided to the assistant
+
+A brief explanation of how the assistant supports the organization's business goals
+
+Optional: ChatGPT Agent for Public-Source Research
+You may use ChatGPT Agent to conduct preliminary research on an organization's public social media strategy, recent public announcements, or comparable organizations. Agent use is optional and is not a substitute for building the assistant in a ChatGPT Project. Verify all Agent-generated findings against public sources before using them, and do not use Agent with confidential information or to publish content.
+
+🔹 Step 4: Test and Evaluate Your AI Assistant (2 points)
+Use your ChatGPT Project to generate social media posts for different business scenarios. For each test, document the structured inputs, generated output, your evaluation, and any revision you made after human review.
+
+Test at least four different combinations using variables such as:
+
+Different social media platforms (Instagram, LinkedIn, Facebook, X)
+
+Different audiences (students, customers, professionals, donors, alumni)
+
+Different tones (professional, friendly, humorous, inspirational)
+
+Different marketing objectives (promotion, recruiting, awareness, customer engagement)
+
+Different creativity levels (low vs. high creativity)
+
+Example prompts:
+
+Generate an Instagram post announcing a scholarship opportunity for undergraduate students.
+
+Rewrite the same announcement for LinkedIn targeting industry professionals.
+
+Generate a more creative version using a higher creativity setting.
+
+Rewrite the post for prospective international students.
+
+Evaluate how well your assistant:
+
+Followed organizational guidelines
+
+Maintained brand consistency
+
+Adapted to different audiences
+
+Produced useful content
+
+Handled Iterative Development (SDLC): AI development requires iteration. Document at least one "failure" during your testing (e.g., the AI hallucinated a fact, used the wrong tone, or ignored an instruction) and explain exactly how you updated your system prompt or knowledge base to fix it.
+Include screenshots of your outputs.
+
+🔹 Step 5: Reflect on Organizational Impact (2 points)
+Write a 150–200 word reflection addressing:
+
+How your AI assistant improves the organization's social media process.
+
+How it creates value for the organization.
+
+What types of human review should remain in the process.
+
+What ethical, privacy, or authenticity concerns should organizations consider before deploying AI-generated social media content.
+
+What improvements you would make to your assistant after testing it.
+
+Recommendation to Management
+
+Recommendation to Management
+
+In 3–5 sentences, recommend whether the organization should deploy this AI Social Media Assistant. Support your recommendation by discussing the expected business benefits, potential risks, and the governance controls that should be in place.
