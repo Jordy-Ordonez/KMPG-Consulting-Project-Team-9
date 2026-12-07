@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how to request a social media campaign from the Marketing team.">
+  <title>Social Campaign Requests | Marketing</title>
+
+  <!-- Bootstrap CSS: review and approve third-party components before production use. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+
+  <style>
+    :root {
+      --brand-navy: #17324d;
+      --brand-blue: #245b83;
+      --brand-teal: #dff2ef;
+      --ink: #202b35;
+      --muted: #526170;
+      --surface: #f5f8fa;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .navbar { background: var(--brand-navy); }
+    .navbar-brand, .navbar .nav-link { color: #fff; }
+    .navbar .nav-link:hover, .navbar .nav-link:focus,
+    .navbar-brand:hover { color: #d9edf7; }
+    .navbar .nav-link:focus-visible, a:focus-visible, button:focus-visible,
+    input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #f4c95d;
+      outline-offset: 3px;
+      box-shadow: none;
+    }
+    .hero {
+      color: #fff;
+      background: linear-gradient(120deg, var(--brand-navy), var(--brand-blue));
+      padding: 5rem 0;
+    }
+    .hero p { max-width: 42rem; color: #eef5f9; }
+    .eyebrow {
+      color: #bfe8e2;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .btn-brand {
+      color: #fff;
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+    }
+    .btn-brand:hover { color: #fff; background: var(--brand-navy); border-color: var(--brand-navy); }
+    .section-space { padding: 4rem 0; }
+    .section-muted { background: var(--surface); }
+    .section-heading { color: var(--brand-navy); font-weight: 750; }
+    .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      color: var(--brand-navy);
+      background: var(--brand-teal);
+      font-weight: 800;
+    }
+    .info-card {
+      height: 100%;
+      border: 1px solid #dce4e9;
+      border-radius: .85rem;
+      background: #fff;
+      padding: 1.5rem;
+    }
+    .status-label {
+      display: inline-block;
+      border-radius: 999px;
+      padding: .2rem .7rem;
+      color: #173f36;
+      background: #e2f3ed;
+      font-size: .85rem;
+      font-weight: 700;
+    }
+    .form-control, .form-select { min-height: 2.9rem; }
+    textarea.form-control { min-height: 8rem; }
+    .form-text { color: var(--muted); }
+    .site-footer { color: #edf3f7; background: var(--brand-navy); }
+    .site-footer a { color: #fff; }
+    .site-footer a:hover { color: #bfe8e2; }
+    .skip-link {
+      position: absolute;
+      top: -5rem;
+      left: 1rem;
+      z-index: 2000;
+      padding: .75rem 1rem;
+      color: #fff;
+      background: #000;
+    }
+    .skip-link:focus { top: 1rem; }
+    @media (max-width: 575.98px) {
+      .hero { padding: 3.5rem 0; }
+      .section-space { padding: 3rem 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Primary navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">Marketing | Campaign Desk</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero: introduces the Marketing team and the current request process -->
+    <header class="hero" id="home">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-9">
+            <p class="eyebrow mb-3">Marketing · Social media support</p>
+            <h1 class="display-4 fw-bold mb-3">Let’s plan your next social campaign.</h1>
+            <p class="lead mb-4">
+              The Marketing team helps customers share announcements, promote initiatives,
+              and connect with audiences through social media. Use this page to outline
+              your request and understand what happens next.
+            </p>
+            <a class="btn btn-light btn-lg fw-semibold" href="#request-form">Start a request</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- About: explains the audience, purpose, and basic manual workflow -->
+    <section class="section-space" id="about">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5">
+            <p class="eyebrow text-uppercase" style="color: var(--brand-blue);">About the process</p>
+            <h2 class="section-heading display-6 mb-3">A simple starting point for campaign requests</h2>
+            <p>
+              This process is for customers who want to ask the Marketing team for help
+              with a social media campaign. It provides a consistent place to share the
+              campaign goal, preferred channel, timing, and supporting details.
+            </p>
+            <p class="mb-0">
+              The current process is handled manually. A Marketing team member reviews
+              the request, follows up if information is missing, and coordinates next
+              steps. This page describes that basic process; it does not automatically
+              route or submit requests to a team inbox.
+            </p>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="info-card">
+                  <span class="step-number mb-3">1</span>
+                  <h3 class="h5">Send details</h3>
+                  <p class="mb-0">The customer describes the campaign and shares the preferred timing.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="info-card">
+                  <span class="step-number mb-3">2</span>
+                  <h3 class="h5">Manual review</h3>
+                  <p class="mb-0">Marketing reviews the information and checks whether details are missing.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="info-card">
+                  <span class="step-number mb-3">3</span>
+                  <h3 class="h5">Follow up</h3>
+                  <p class="mb-0">Marketing contacts the customer to discuss next steps and timing.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current information: communicates the basic status and useful expectations -->
+    <section class="section-space section-muted" id="updates">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <p class="eyebrow text-uppercase" style="color: var(--brand-blue);">Current information</p>
+            <h2 class="section-heading display-6 mb-3">What to expect</h2>
+            <p class="mb-0">
+              Campaign requests are currently coordinated through a manual review.
+              Please provide complete, accurate information so the team can understand
+              the request and determine the appropriate next step.
+            </p>
+          </div>
+          <div class="col-lg-7">
+            <div class="info-card">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h3 class="h5 mb-0">Request process status</h3>
+                <span class="status-label">Manual handling</span>
+              </div>
+              <ul class="mb-0">
+                <li class="mb-2">Include the campaign purpose and intended audience.</li>
+                <li class="mb-2">Select the social platform you have in mind.</li>
+                <li class="mb-2">Allow time for review and clarification before the requested launch date.</li>
+                <li>Do not include passwords, payment details, or other sensitive information.</li>
+              </ul>
+              <p class="small text-secondary mt-3 mb-0">
+                No guaranteed review or publication timeframe is currently stated.
+                Timing will be discussed during the manual follow-up.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Request form: client-side demonstration only; no data is transmitted or stored -->
+    <section class="section-space" id="request-form">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <p class="eyebrow text-uppercase" style="color: var(--brand-blue);">Campaign request</p>
+            <h2 class="section-heading display-6 mb-2">Share your campaign details</h2>
+            <p class="text-secondary mb-4">
+              Complete the fields below to preview a request. This prototype only validates
+              the form in your browser; it does not send or save your information.
+            </p>
+
+            <form id="campaignForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="customerName" class="form-label">Your name <span aria-hidden="true">*</span></label>
+                  <input type="text" class="form-control" id="customerName" name="customerName"
+                         autocomplete="name" required>
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="email" class="form-label">Email address <span aria-hidden="true">*</span></label>
+                  <input type="email" class="form-control" id="email" name="email"
+                         autocomplete="email" required>
+                  <div class="invalid-feedback">Enter a valid email address.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="platform" class="form-label">Preferred platform <span aria-hidden="true">*</span></label>
+                  <select class="form-select" id="platform" name="platform" required>
+                    <option value="">Choose a platform</option>
+                    <option>Instagram</option>
+                    <option>Facebook</option>
+                    <option>LinkedIn</option>
+                    <option>TikTok</option>
+                    <option>Other / Not sure</option>
+                  </select>
+                  <div class="invalid-feedback">Please select a platform.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="launchDate" class="form-label">Preferred launch date</label>
+                  <input type="date" class="form-control" id="launchDate" name="launchDate">
+                  <div class="form-text">A preferred date is not a confirmed launch date.</div>
+                </div>
+                <div class="col-12">
+                  <label for="goal" class="form-label">Campaign goal <span aria-hidden="true">*</span></label>
+                  <select class="form-select" id="goal" name="goal" required>
+                    <option value="">Choose a goal</option>
+                    <option>Promote an event</option>
+                    <option>Share an announcement</option>
+                    <option>Raise awareness</option>
+                    <option>Promote a product or service</option>
+                    <option>Other</option>
+                  </select>
+                  <div class="invalid-feedback">Please select a campaign goal.</div>
+                </div>
+                <div class="col-12">
+                  <label for="details" class="form-label">Campaign details <span aria-hidden="true">*</span></label>
+                  <textarea class="form-control" id="details" name="details" rows="4"
+                            placeholder="Describe the message, audience, and any relevant context." required></textarea>
+                  <div class="invalid-feedback">Please add a short description of your campaign.</div>
+                </div>
+                <div class="col-12">
+                  <p class="small text-secondary mb-0">
+                    Required fields are marked with an asterisk. Share only information needed
+                    to understand your request; do not enter confidential or sensitive data.
+                  </p>
+                </div>
+                <div class="col-12">
+                  <button class="btn btn-brand btn-lg" type="submit">Review request details</button>
+                </div>
+              </div>
+            </form>
+            <div id="formMessage" class="alert alert-success mt-4" role="status" aria-live="polite" hidden>
+              Your details passed the browser check. This demonstration has not sent or saved
+              the request. Please contact the Marketing team using the details below to continue.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact section: replace the sample contact details with approved company information -->
+    <section class="section-space section-muted" id="contact">
+      <div class="container">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <h2 class="section-heading display-6 mb-2">Need help with a request?</h2>
+            <p class="mb-0">Contact the Marketing team for questions or to discuss the next step.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-brand btn-lg" href="mailto:marketing@example.com">Email Marketing</a>
+            <p class="small text-secondary mt-2 mb-0">Sample address — replace before publishing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: contact and social links; update placeholder URLs before publication -->
+  <footer class="site-footer py-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
+        <p class="mb-0">&copy; <span id="year"></span> Marketing Team. All rights reserved.</p>
+        <nav aria-label="Footer links" class="d-flex flex-wrap gap-3">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="mailto:marketing@example.com">Contact</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JavaScript bundle supports the responsive navigation toggle. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+
+  <!-- Client-side form validation only: no API calls, email sending, or data storage. -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const campaignForm = document.getElementById("campaignForm");
+    const formMessage = document.getElementById("formMessage");
+
+    campaignForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      formMessage.hidden = true;
+
+      if (!campaignForm.checkValidity()) {
+        campaignForm.classList.add("was-validated");
+        const firstInvalid = campaignForm.querySelector(":invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      campaignForm.classList.add("was-validated");
+      formMessage.hidden = false;
+      formMessage.focus();
+    });
+  </script>
+</body>
+</html>

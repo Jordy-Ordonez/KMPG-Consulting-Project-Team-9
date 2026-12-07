@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Submit and plan a social media campaign request with the Marketing team.">
+  <title>Social Campaign Requests | Marketing</title>
+
+  <!-- Bootstrap 5 provides the responsive grid and navigation components. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+
+  <style>
+    :root {
+      --brand-navy: #17324d;
+      --brand-blue: #245b83;
+      --brand-teal: #dff2ef;
+      --ink: #202b35;
+      --muted: #526170;
+      --surface: #f5f8fa;
+      --border: #dce4e9;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .navbar, .site-footer { background: var(--brand-navy); }
+    .navbar-brand, .navbar .nav-link, .site-footer { color: #fff; }
+    .navbar .nav-link:hover, .navbar .nav-link:focus,
+    .navbar-brand:hover { color: #d9edf7; }
+    a:focus-visible, button:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #f4c95d;
+      outline-offset: 3px;
+      box-shadow: none;
+    }
+    .skip-link {
+      position: absolute; top: -5rem; left: 1rem; z-index: 2000;
+      padding: .75rem 1rem; color: #fff; background: #000;
+    }
+    .skip-link:focus { top: 1rem; }
+    .hero {
+      color: #fff;
+      background: linear-gradient(120deg, var(--brand-navy), var(--brand-blue));
+      padding: 5rem 0;
+    }
+    .hero p { max-width: 42rem; color: #eef5f9; }
+    .eyebrow {
+      color: #bfe8e2; font-size: .85rem; font-weight: 700;
+      letter-spacing: .09em; text-transform: uppercase;
+    }
+    .section-space { padding: 4rem 0; }
+    .section-muted { background: var(--surface); }
+    .section-heading { color: var(--brand-navy); font-weight: 750; }
+    .btn-brand { color: #fff; background: var(--brand-blue); border-color: var(--brand-blue); }
+    .btn-brand:hover { color: #fff; background: var(--brand-navy); border-color: var(--brand-navy); }
+    .step-number {
+      display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem;
+      border-radius: 50%; color: var(--brand-navy); background: var(--brand-teal);
+      font-weight: 800;
+    }
+    .info-card, .calendar-card {
+      height: 100%; border: 1px solid var(--border); border-radius: .85rem;
+      background: #fff; padding: 1.5rem;
+    }
+    .status-label {
+      display: inline-block; border-radius: 999px; padding: .2rem .7rem;
+      color: #173f36; background: #e2f3ed; font-size: .85rem; font-weight: 700;
+    }
+    .form-control, .form-select { min-height: 2.9rem; }
+    textarea.form-control { min-height: 8rem; }
+    .form-text, .text-secondary { color: var(--muted) !important; }
+    .site-footer a { color: #fff; }
+    .site-footer a:hover { color: #bfe8e2; }
+
+    /* NEW FEATURE 2: compact, accessible campaign-planning calendar. */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: .25rem;
+    }
+    .calendar-weekday {
+      padding: .35rem 0; color: var(--muted); font-size: .8rem;
+      font-weight: 700; text-align: center;
+    }
+    .calendar-day {
+      min-height: 2.5rem; padding: .25rem; border: 1px solid transparent;
+      border-radius: .45rem; background: #f5f8fa; color: var(--ink);
+    }
+    .calendar-day:hover:not(:disabled) { background: var(--brand-teal); }
+    .calendar-day:disabled { color: #9aa5ae; background: #f7f8f9; cursor: not-allowed; }
+    .calendar-day.is-selected {
+      color: #fff; background: var(--brand-blue); border-color: var(--brand-blue);
+      font-weight: 800;
+    }
+    .calendar-day.is-today { border-color: var(--brand-blue); }
+    .calendar-blank { min-height: 2.5rem; }
+    .calendar-help { font-size: .9rem; color: var(--muted); }
+    .field-error { color: #a4262c; font-size: .9rem; margin-top: .25rem; }
+    @media (max-width: 575.98px) {
+      .hero { padding: 3.5rem 0; }
+      .section-space { padding: 3rem 0; }
+      .calendar-day { min-height: 2.25rem; padding: .15rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- PRIMARY NAVIGATION: retained from Draft 1. -->
+  <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">Marketing | Campaign Desk</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- HERO: explains the Marketing team and the social campaign request process. -->
+    <header class="hero" id="home">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-9">
+            <p class="eyebrow mb-3">Marketing · Social media support</p>
+            <h1 class="display-4 fw-bold mb-3">Let’s plan your next social campaign.</h1>
+            <p class="lead mb-4">
+              The Marketing team helps customers share announcements, promote initiatives,
+              and connect with audiences through social media. Use this page to outline
+              your request and understand what happens next.
+            </p>
+            <a class="btn btn-light btn-lg fw-semibold" href="#request-form">Start a request</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ABOUT THE PROCESS: preserves Draft 1's audience, purpose, and manual workflow. -->
+    <section class="section-space" id="about">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5">
+            <p class="eyebrow text-uppercase" style="color: var(--brand-blue);">About the process</p>
+            <h2 class="section-heading display-6 mb-3">A simple starting point for campaign requests</h2>
+            <p>
+              This process is for customers who want to ask the Marketing team for help
+              with a social media campaign. It provides a consistent place to share the
+              campaign goal, preferred channel, timing, and supporting details.
+            </p>
+            <p class="mb-0">
+              The current process is handled manually. A Marketing team member reviews
+              the request, follows up if information is missing, and coordinates next
+              steps. This page describes that basic process; it does not automatically
+              route or submit requests to a team inbox.
+            </p>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-3">
+              <div class="col-md-4"><div class="info-card">
+                <span class="step-number mb-3">1</span>
+                <h3 class="h5">Send details</h3>
+                <p class="mb-0">The customer describes the campaign and shares the preferred timing.</p>
+              </div></div>
+              <div class="col-md-4"><div class="info-card">
+                <span class="step-number mb-3">2</span>
+                <h3 class="h5">Manual review</h3>
+                <p class="mb-0">Marketing reviews the information and checks whether details are missing.</p>
+              </div></div>
+              <div class="col-md-4"><div class="info-card">
+                <span class="step-number mb-3">3</span>
+                <h3 class="h5">Follow up</h3>
+                <p class="mb-0">Marketing contacts the customer to discuss next steps and timing.</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURRENT INFORMATION: keeps the process status and customer guidance from Draft 1. -->
+    <section class="section-space section-muted" id="updates">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <p class="eyebrow text-uppercase" style="color: var(--brand-blue);">Current information</p>
+            <h2 class="section-heading display-6 mb-3">What to expect</h2>
+            <p class="mb-0">
+              Campaign requests are currently coordinated through a manual review.
+              Please provide complete, accurate information so the team can understand
+              the request and determine the appropriate next step.
+            </p>
+          </div>
+          <div class="col-lg-7">
+            <div class="info-card">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h3 class="h5 mb-0">Request process status</h3>
+                <span class="status-label">Manual handling</span>
+              </div>
+              <ul class="mb-0">
+                <li class="mb-2">Include the campaign purpose and intended audience.</li>
+                <li class="mb-2">Select the social platform you have in mind.</li>
+                <li class="mb-2">Allow time for review and clarification before the requested launch date.</li>
+                <li>Do not include passwords, payment details, or other sensitive information.</li>
+              </ul>
+              <p class="small text-secondary mt-3 mb-0">
+                No guaranteed review or publication timeframe is currently stated.
+                Timing will be discussed during the manual follow-up.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REQUEST FORM: improved client-side validation reduces missing and malformed details. -->
+    <section class="section-space" id="request-form">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-xl-10">
+            <p class="eyebrow text-uppercase" style="color: var(--brand-blue);">Campaign request</p>
+            <h2 class="section-heading display-6 mb-2">Share your campaign details</h2>
+            <p class="text-secondary mb-4">
+              Complete the fields below. Required information is checked before the request
+              summary is displayed.
+            </p>
+
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <form id="campaignForm" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="customerName" class="form-label">Your name <span aria-hidden="true">*</span></label>
+                      <input type="text" class="form-control" id="customerName" name="customerName"
+                             autocomplete="name" minlength="2" required aria-describedby="nameError">
+                      <div class="field-error" id="nameError" aria-live="polite"></div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="email" class="form-label">Email address <span aria-hidden="true">*</span></label>
+                      <input type="email" class="form-control" id="email" name="email"
+                             autocomplete="email" required aria-describedby="emailError">
+                      <div class="field-error" id="emailError" aria-live="polite"></div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="platform" class="form-label">Preferred platform <span aria-hidden="true">*</span></label>
+                      <select class="form-select" id="platform" name="platform" required aria-describedby="platformError">
+                        <option value="">Choose a platform</option>
+                        <option>Instagram</option><option>Facebook</option><option>LinkedIn</option>
+                        <option>TikTok</option><option>Other / Not sure</option>
+                      </select>
+                      <div class="field-error" id="platformError" aria-live="polite"></div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="launchDate" class="form-label">Preferred launch date</label>
+                      <input type="date" class="form-control" id="launchDate" name="launchDate"
+                             aria-describedby="dateHelp dateError">
+                      <div class="form-text" id="dateHelp">Optional. Past dates are not accepted.</div>
+                      <div class="field-error" id="dateError" aria-live="polite"></div>
+                    </div>
+                    <div class="col-12">
+                      <label for="goal" class="form-label">Campaign goal <span aria-hidden="true">*</span></label>
+                      <select class="form-select" id="goal" name="goal" required aria-describedby="goalError">
+                        <option value="">Choose a goal</option>
+                        <option>Promote an event</option><option>Share an announcement</option>
+                        <option>Raise awareness</option><option>Promote a product or service</option>
+                        <option>Other</option>
+                      </select>
+                      <div class="field-error" id="goalError" aria-live="polite"></div>
+                    </div>
+                    <div class="col-12">
+                      <label for="details" class="form-label">Campaign details <span aria-hidden="true">*</span></label>
+                      <textarea class="form-control" id="details" name="details" rows="4"
+                                minlength="30" maxlength="1000"
+                                placeholder="Describe the message, intended audience, and relevant context (at least 30 characters)."
+                                required aria-describedby="detailsHelp detailsError"></textarea>
+                      <div class="form-text" id="detailsHelp">Enter at least 30 characters to help Marketing understand the request.</div>
+                      <div class="field-error" id="detailsError" aria-live="polite"></div>
+                    </div>
+                    <div class="col-12">
+                      <p class="small text-secondary mb-0">
+                        Required fields are marked with an asterisk. Share only information needed
+                        to understand your request; do not enter confidential or sensitive data.
+                      </p>
+                    </div>
+                    <div class="col-12">
+                      <button class="btn btn-brand btn-lg" type="submit">Validate and review request</button>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- Validation result / local request preview. This does not transmit or save data. -->
+                <div id="formMessage" class="alert alert-success mt-4" role="status" aria-live="polite" hidden>
+                  <h3 class="h5">Request details validated</h3>
+                  <p class="mb-2">Your information passed the browser checks. Review this summary:</p>
+                  <ul id="requestSummary" class="mb-2"></ul>
+                  <p class="small mb-0">This demonstration has not sent or saved your request. Contact Marketing to continue.</p>
+                </div>
+              </div>
+
+              <!-- NEW FEATURE 2: embedded date calendar, linked to the preferred launch date field. -->
+              <aside class="col-lg-5" aria-labelledby="calendarTitle">
+                <div class="calendar-card">
+                  <p class="eyebrow text-uppercase mb-2" style="color: var(--brand-blue);">Planning tool</p>
+                  <h3 class="h4 section-heading" id="calendarTitle">Choose a preferred date</h3>
+                  <p class="calendar-help">Select a future date to fill the launch-date field. This is a planning aid, not a booking or availability calendar.</p>
+                  <div class="d-flex align-items-center justify-content-between gap-2 my-3">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="prevMonth" aria-label="Show previous month">‹</button>
+                    <h4 class="h6 mb-0" id="calendarMonth" aria-live="polite"></h4>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="nextMonth" aria-label="Show next month">›</button>
+                  </div>
+                  <div class="calendar-grid mb-1" aria-hidden="true">
+                    <span class="calendar-weekday">Sun</span><span class="calendar-weekday">Mon</span>
+                    <span class="calendar-weekday">Tue</span><span class="calendar-weekday">Wed</span>
+                    <span class="calendar-weekday">Thu</span><span class="calendar-weekday">Fri</span>
+                    <span class="calendar-weekday">Sat</span>
+                  </div>
+                  <div class="calendar-grid" id="calendarDays" aria-label="Calendar dates"></div>
+                  <p class="calendar-help mt-3 mb-0" id="selectedDateText" aria-live="polite">No date selected.</p>
+                  <button type="button" class="btn btn-link btn-sm px-0 mt-2" id="clearDate">Clear selected date</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT: retains the contact method from Draft 1; replace sample address before launch. -->
+    <section class="section-space section-muted" id="contact">
+      <div class="container">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <h2 class="section-heading display-6 mb-2">Need help with a request?</h2>
+            <p class="mb-0">Contact the Marketing team for questions or to discuss the next step.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-brand btn-lg" href="mailto:marketing@example.com">Email Marketing</a>
+            <p class="small text-secondary mt-2 mb-0">Sample address — replace before publishing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: retains contact and social media links from Draft 1. -->
+  <footer class="site-footer py-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
+        <p class="mb-0">&copy; <span id="year"></span> Marketing Team. All rights reserved.</p>
+        <nav aria-label="Footer links" class="d-flex flex-wrap gap-3">
+          <a href="#home">Home</a><a href="#about">About</a>
+          <a href="mailto:marketing@example.com">Contact</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap bundle enables the mobile navigation toggle. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // NEW FEATURE 1: enhanced client-side validation.
+    // Checks required values, a valid email, meaningful text, and a non-past launch date.
+    const form = document.getElementById("campaignForm");
+    const formMessage = document.getElementById("formMessage");
+    const summary = document.getElementById("requestSummary");
+    const dateInput = document.getElementById("launchDate");
+
+    const errorFields = {
+      customerName: "nameError",
+      email: "emailError",
+      platform: "platformError",
+      launchDate: "dateError",
+      goal: "goalError",
+      details: "detailsError"
+    };
+
+    function localDateString(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    dateInput.min = localDateString(today);
+
+    function setError(field, message) {
+      document.getElementById(errorFields[field]).textContent = message;
+      document.getElementById(field).setAttribute("aria-invalid", message ? "true" : "false");
+    }
+
+    function validateForm() {
+      let valid = true;
+      const name = document.getElementById("customerName").value.trim();
+      const email = document.getElementById("email");
+      const details = document.getElementById("details").value.trim();
+      const launchDate = dateInput.value;
+
+      Object.keys(errorFields).forEach(field => setError(field, ""));
+
+      if (name.length < 2) {
+        setError("customerName", "Enter your name (at least 2 characters).");
+        valid = false;
+      }
+      if (!email.value.trim() || !email.checkValidity()) {
+        setError("email", "Enter a valid email address.");
+        valid = false;
+      }
+      if (!document.getElementById("platform").value) {
+        setError("platform", "Choose a preferred platform.");
+        valid = false;
+      }
+      if (!document.getElementById("goal").value) {
+        setError("goal", "Choose a campaign goal.");
+        valid = false;
+      }
+      if (details.length < 30) {
+        setError("details", "Please provide at least 30 characters of campaign detail.");
+        valid = false;
+      }
+      if (launchDate && launchDate < localDateString(today)) {
+        setError("launchDate", "Choose today or a future date.");
+        valid = false;
+      }
+      return valid;
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      formMessage.hidden = true;
+
+      if (!validateForm()) {
+        const firstError = form.querySelector('[aria-invalid="true"]');
+        if (firstError) firstError.focus();
+        return;
+      }
+
+      const values = [
+        ["Customer", document.getElementById("customerName").value.trim()],
+        ["Email", document.getElementById("email").value.trim()],
+        ["Platform", document.getElementById("platform").value],
+        ["Preferred launch date", dateInput.value || "Not specified"],
+        ["Campaign goal", document.getElementById("goal").value],
+        ["Campaign details", document.getElementById("details").value.trim()]
+      ];
+
+      summary.replaceChildren();
+      values.forEach(([label, value]) => {
+        const item = document.createElement("li");
+        const strong = document.createElement("strong");
+        strong.textContent = label + ": ";
+        item.append(strong, document.createTextNode(value));
+        summary.appendChild(item);
+      });
+
+      formMessage.hidden = false;
+      formMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    // NEW FEATURE 2: interactive embedded calendar.
+    // Selecting a date synchronizes it with the form. Past dates are disabled.
+    const calendarMonth = document.getElementById("calendarMonth");
+    const calendarDays = document.getElementById("calendarDays");
+    const selectedDateText = document.getElementById("selectedDateText");
+    let visibleMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+
+    function formatReadableDate(date) {
+      return date.toLocaleDateString(undefined, {
+        weekday: "long", year: "numeric", month: "long", day: "numeric"
+      });
+    }
+
+    function renderCalendar() {
+      calendarMonth.textContent = visibleMonth.toLocaleDateString(undefined, {
+        month: "long", year: "numeric"
+      });
+      calendarDays.replaceChildren();
+
+      const firstDay = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), 1);
+      const daysInMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 0).getDate();
+
+      for (let blank = 0; blank < firstDay.getDay(); blank++) {
+        const spacer = document.createElement("span");
+        spacer.className = "calendar-blank";
+        spacer.setAttribute("aria-hidden", "true");
+        calendarDays.appendChild(spacer);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), day);
+        const dateValue = localDateString(date);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "calendar-day";
+        button.textContent = String(day);
+        button.setAttribute("aria-label", formatReadableDate(date));
+        button.disabled = dateValue < localDateString(today);
+
+        if (dateValue === localDateString(today)) {
+          button.classList.add("is-today");
+          button.setAttribute("aria-current", "date");
+        }
+        if (dateValue === dateInput.value) {
+          button.classList.add("is-selected");
+          button.setAttribute("aria-pressed", "true");
+        } else {
+          button.setAttribute("aria-pressed", "false");
+        }
+
+        button.addEventListener("click", function () {
+          dateInput.value = dateValue;
+          setError("launchDate", "");
+          selectedDateText.textContent = "Selected date: " + formatReadableDate(date);
+          renderCalendar();
+        });
+        calendarDays.appendChild(button);
+      }
+
+      const selected = dateInput.value ? new Date(dateInput.value + "T12:00:00") : null;
+      selectedDateText.textContent = selected
+        ? "Selected date: " + formatReadableDate(selected)
+        : "No date selected.";
+    }
+
+    document.getElementById("prevMonth").addEventListener("click", function () {
+      const previous = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
+      if (previous >= new Date(today.getFullYear(), today.getMonth(), 1)) {
+        visibleMonth = previous;
+        renderCalendar();
+      }
+    });
+
+    document.getElementById("nextMonth").addEventListener("click", function () {
+      visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1);
+      renderCalendar();
+    });
+
+    document.getElementById("clearDate").addEventListener("click", function () {
+      dateInput.value = "";
+      setError("launchDate", "");
+      renderCalendar();
+    });
+
+    dateInput.addEventListener("change", function () {
+      if (dateInput.value) {
+        const chosen = new Date(dateInput.value + "T12:00:00");
+        visibleMonth = new Date(chosen.getFullYear(), chosen.getMonth(), 1);
+      }
+      renderCalendar();
+    });
+
+    renderCalendar();
+  </script>
+</body>
+</html>
